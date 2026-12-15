@@ -1,0 +1,9 @@
+{
+  "updated_at": "2026-10-14T08:49:39.841207+00:00",
+  "updated_epoch": 1791967779.8412173,
+  "percent": 5,
+  "phase": "FAILED",
+  "message": "Needs attention",
+  "detail": "Step 01 did not complete. Results that finished successfully were preserved.",
+  "report_folder": null
+}

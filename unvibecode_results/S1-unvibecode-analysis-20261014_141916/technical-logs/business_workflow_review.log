@@ -1,0 +1,37 @@
+Scanning workspace: /home/ravi/Projects/framwork/start1/S1
+Parsing source files: 181
+[STAGE 1 COMPLETE] 181 files, 33 internal file edges, 744 unresolved/external imports
+
+[SHIPREADYV2 LINKER RESOLUTION COMPLETE]
+Output: /tmp/uvc-pfm9_mct/b/run/shipreadyv2_resolved_graph.json
+Files indexed: 181
+Imports: 42 resolved, 0 partial, 738 unresolved, 11 hard-path skipped, 0 uncertain
+Python enrichment: 39 files, 15 safe constants, 0 dynamic imports marked
+Symbols: 19/69 resolved; 324 ambiguous names in index
+Symbol edges added: 34
+
+[SHIPREADYV2 LLM FEED COMPLETE]
+Repository: /home/ravi/Projects/framwork/start1/S1
+Resolved graph: /tmp/uvc-pfm9_mct/b/run/shipreadyv2_resolved_graph.json
+Atomic chunks: 1,025
+Chunk relationships: 909
+LLM batches: 88
+Feed: /tmp/uvc-pfm9_mct/b/run/shipreadyv2_llm_feed.jsonl
+Tokenizer: tiktoken:cl100k_base
+
+Traceback (most recent call last):
+  File "/home/ravi/Projects/framwork/start1/S1/.venv/lib/python3.14/site-packages/shipreadyv2/customer_runner.py", line 1649, in run_full_analysis_worker
+    stage_one_result = run_step_one(module, repository, lane_root)
+  File "/home/ravi/Projects/framwork/start1/S1/.venv/lib/python3.14/site-packages/shipreadyv2/customer_runner.py", line 1552, in run_step_one
+    return function(repository, output_root)
+  File "/tmp/unvibecode-engine-c827njj9/engine/01_shipreadyv2_merged_graph_pipeline_5chunks.py", line 4676, in run_pipeline
+    semantic_builder.build(semantic_output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/unvibecode-engine-c827njj9/engine/01_shipreadyv2_merged_graph_pipeline_5chunks.py", line 4025, in build
+    source_groups = self._partition_source_batches()
+  File "/tmp/unvibecode-engine-c827njj9/engine/01_shipreadyv2_merged_graph_pipeline_5chunks.py", line 4160, in _partition_source_batches
+    raise RuntimeError(
+        "Unable to keep the final semantic pack within the hard token limit."
+    )
+RuntimeError: Unable to keep the final semantic pack within the hard token limit.
+

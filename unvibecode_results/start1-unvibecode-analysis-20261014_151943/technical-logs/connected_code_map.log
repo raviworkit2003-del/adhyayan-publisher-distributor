@@ -1,0 +1,23 @@
+Scanning workspace: /home/ravi/Projects/framwork/start1
+Parsing source files: 186
+[STAGE 1 COMPLETE] 186 files, 37 internal file edges, 760 unresolved/external imports
+
+[SHIPREADYV2 LINKER RESOLUTION COMPLETE]
+Output: /tmp/uvc-prd9a_70/c/run/shipreadyv2_resolved_graph.json
+Files indexed: 186
+Imports: 48 resolved, 0 partial, 752 unresolved, 11 hard-path skipped, 0 uncertain
+Python enrichment: 39 files, 15 safe constants, 0 dynamic imports marked
+Symbols: 19/69 resolved; 327 ambiguous names in index
+Symbol edges added: 40
+
+[SHIPREADYV2 FAST LANE COMPLETE]
+Target folder: /home/ravi/Projects/framwork/start1
+Run folder:    /tmp/uvc-prd9a_70/c/run
+Profile JSON:  /tmp/uvc-prd9a_70/c/run/fast_lane_repository_profile.json
+Resolved JSON: /tmp/uvc-prd9a_70/c/run/shipreadyv2_resolved_graph.json
+Symbol graph:  /tmp/uvc-prd9a_70/c/run/fast_lane_symbol_resolution_graph.html
+Click downloads: 161 files, 1,786 code sections, prepared in 0.490s
+Context JSON:  /tmp/uvc-prd9a_70/c/run/fast_lane_context_store.json
+Complete ZIP:  /tmp/uvc-prd9a_70/c/run/shipready_complete_repository_context.zip
+Context timing: {'code_sections': 0.171, 'connections': 0.005, 'download_selections': 0.012, 'browser_store': 0.045, 'zip_bundle': 0.253}
+Timing:        {'graph_build_seconds': 1.551, 'linker_seconds': 0.072, 'context_download_preparation_seconds': 0.49, 'html_render_seconds': 0.282, 'fast_lane_total_seconds': 2.397}
