@@ -5,3 +5,5 @@ db.sqlite3
 .env
 media/
 staticfiles/
+unvibecode_results/
+unvibecode_results/
