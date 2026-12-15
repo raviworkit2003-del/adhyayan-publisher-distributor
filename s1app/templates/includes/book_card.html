@@ -1,0 +1,18 @@
+{# Reusable book card. Expects `book` in context. #}
+<a href="{% url 'book_detail' book.id %}" class="book-card">
+    <div class="book-card__cover">
+        <span class="book-card__ribbon" aria-hidden="true"></span>
+        {% include 'includes/book_cover.html' %}
+    </div>
+    <div class="book-card__body">
+        <span class="book-card__cat">{{ book.category.name }}</span>
+        <h3 class="book-card__title">{{ book.title }}</h3>
+        <p class="book-card__author">
+            {% for author in book.author.all %}{{ author.name }}{% if not forloop.last %}, {% endif %}{% empty %}&nbsp;{% endfor %}
+        </p>
+        <div class="book-card__foot">
+            <span class="book-card__price">₹{{ book.price|floatformat:"0" }}</span>
+            <span class="book-card__go"><i class="bi bi-arrow-right"></i></span>
+        </div>
+    </div>
+</a>

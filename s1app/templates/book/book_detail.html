@@ -1,84 +1,129 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}
-{{ book.title }}
+{% block title %}{{ book.title }} · Adhyayan{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/pages/books.css' %}?v=20261215">
 {% endblock %}
 
 {% block content %}
 
-<div class="container py-5">
+<section class="detail">
+    <div class="container">
 
-    <div class="row">
-
-        <!-- Left Side -->
-        <div class="col-md-4">
-
-            <img src="{{ book.thumbnail }}"
-                 class="img-fluid rounded shadow"
-                 alt="{{ book.title }}">
-
+        <div class="breadcrumb-lite">
+            <a href="{% url 'home' %}">Home</a> /
+            <a href="{% url 'books' %}">Books</a> /
+            <a href="{% url 'books' %}?category={{ book.category.slug }}">{{ book.category.name }}</a>
         </div>
 
-        <!-- Right Side -->
-        <div class="col-md-8">
+        <div class="row gy-5 gx-lg-5 align-items-start">
 
-            <h1>{{ book.title }}</h1>
+            <!-- COVER -->
+            <div class="col-md-5 col-lg-4">
+                <div class="detail__cover-wrap">
+                    <div class="book-card__cover detail__cover">
+                        {% include 'includes/book_cover.html' with cover_size='lg' %}
+                    </div>
+                </div>
+            </div>
 
-            <h4 class="text-success">
-                ₹{{ book.price }}
-            </h4>
+            <!-- INFO -->
+            <div class="col-md-7 col-lg-8">
 
-            <hr>
+                <span class="eyebrow">{{ book.category.name }}</span>
 
-            <p>
-                <strong>Author:</strong>
+                <h1 class="detail__title">{{ book.title }}</h1>
 
-                {% for author in book.author.all %}
-                    {{ author.name }}
-                {% endfor %}
-            </p>
+                <p class="detail__by">
+                    by
+                    {% for author in book.author.all %}
+                        <strong>{{ author.name }}</strong>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        <strong>Unknown author</strong>
+                    {% endfor %}
+                </p>
 
-            <p>
-                <strong>Publisher:</strong>
-                {{ book.publisher }}
-            </p>
+                <div class="detail__buy">
+                    <div>
+                        <div class="detail__price">₹{{ book.price|floatformat:"0" }}</div>
+                        {% if book.available %}
+                            <span class="stock stock--in"><i class="bi bi-check-circle-fill"></i> Available</span>
+                        {% else %}
+                            <span class="stock stock--out"><i class="bi bi-x-circle-fill"></i> Currently unavailable</span>
+                        {% endif %}
+                    </div>
+                    <div class="detail__actions">
+                        <button type="button" class="btn-vermilion" {% if not book.available %}disabled{% endif %}>
+                            <i class="bi bi-bag-plus"></i> Add to Cart
+                        </button>
+                        <a href="https://wa.me/7217824443?text={{ 'Hi, I would like to order: '|urlencode }}{{ book.title|urlencode }}{{ ' (ISBN '|urlencode }}{{ book.isbn|urlencode }}{{ ')'|urlencode }}"
+                           target="_blank" rel="noopener" class="btn-outline-ink">
+                            <i class="bi bi-whatsapp"></i> Order on WhatsApp
+                        </a>
+                    </div>
+                </div>
 
-            <p>
-                <strong>Category:</strong>
-                {{ book.category }}
-            </p>
+                <!-- CATALOGUE CARD -->
+                <div class="catalogue-card">
+                    <div class="catalogue-card__head">
+                        <span>Catalogue card</span>
+                        <span>No. {{ book.id|stringformat:"05d" }}</span>
+                    </div>
+                    <dl>
+                        <div><dt>Publisher</dt><dd>{{ book.publisher }}</dd></div>
+                        <div><dt>Category</dt><dd>{{ book.category.name }}</dd></div>
+                        <div><dt>Language</dt><dd>{{ book.language|default:"—" }}</dd></div>
+                        <div><dt>Edition</dt><dd>{{ book.edition|default:"—" }}</dd></div>
+                        <div><dt>Pages</dt><dd>{{ book.number_of_pages|default:"—" }}</dd></div>
+                        <div><dt>Published</dt><dd>{{ book.publish_date|date:"F Y"|default:"—" }}</dd></div>
+                        <div><dt>ISBN</dt><dd class="mono">{{ book.isbn }}</dd></div>
+                    </dl>
+                    <div class="catalogue-card__hole" aria-hidden="true"></div>
+                </div>
 
-            <p>
-                <strong>Language:</strong>
-                {{ book.language }}
-            </p>
-
-            <p>
-                <strong>Pages:</strong>
-                {{ book.number_of_pages }}
-            </p>
-
-            <p>
-                <strong>ISBN:</strong>
-                {{ book.isbn }}
-            </p>
-
-            <button class="btn btn-primary btn-lg">
-                Add to Cart
-            </button>
-
+            </div>
         </div>
+
+        <!-- DESCRIPTION -->
+        {% if book.description %}
+        <div class="detail__desc">
+            <div class="row">
+                <div class="col-lg-3">
+                    <span class="eyebrow">About this book</span>
+                </div>
+                <div class="col-lg-9">
+                    <div class="detail__desc-text">{{ book.description|linebreaks }}</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
 
     </div>
+</section>
 
-    <hr class="my-5">
 
-    <h3>Description</h3>
-
-    <p>
-        {{ book.description }}
-    </p>
-
-</div>
+<!-- RELATED -->
+{% if related_books %}
+<section class="section section--tint">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">From the same shelf</span>
+                <h2 class="section-title">More in <em>{{ book.category.name }}</em></h2>
+            </div>
+            <a href="{% url 'books' %}?category={{ book.category.slug }}" class="link-arrow">See all <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4 gy-5">
+            {% for book in related_books %}
+            <div class="col-6 col-md-3">
+                {% include 'includes/book_card.html' %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 
 {% endblock %}

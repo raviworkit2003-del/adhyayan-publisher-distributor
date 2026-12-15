@@ -1,0 +1,258 @@
+/* =====================================================
+   BOOK CARD
+===================================================== */
+
+.book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+.book-card:hover {
+    color: inherit;
+}
+
+.book-card__cover {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 4px 10px 10px 4px;
+    overflow: hidden;
+    background: var(--paper-3);
+    box-shadow:
+        inset 4px 0 6px -2px rgba(0, 0, 0, .25),
+        var(--shadow);
+    transform-origin: left center;
+    transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s ease;
+}
+
+/* the spine crease */
+.book-card__cover::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 14px;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, .28) 0%,
+        rgba(255, 255, 255, .18) 45%,
+        rgba(0, 0, 0, .08) 70%,
+        transparent 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* soft gloss */
+.book-card__cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, .22) 0%, transparent 35%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.book-card:hover .book-card__cover {
+    transform: perspective(900px) rotateY(-14deg) translateY(-6px);
+    box-shadow:
+        inset 4px 0 6px -2px rgba(0, 0, 0, .25),
+        18px 24px 40px -18px rgba(11, 42, 111, .55);
+}
+
+.book-card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.book-card__ribbon {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    z-index: 3;
+    width: 22px;
+    height: 0;
+    background: var(--vermilion);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    transition: height .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+.book-card:hover .book-card__ribbon {
+    height: 42px;
+}
+
+.book-card__body {
+    padding: 18px 2px 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.book-card__cat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--vermilion);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-card__title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0 0 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-card__author {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-card__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px dashed var(--rule);
+    padding-top: 12px;
+}
+
+.book-card__price {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.book-card__go {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    transition: var(--transition);
+}
+
+.book-card:hover .book-card__go {
+    background: var(--vermilion);
+    border-color: var(--vermilion);
+    color: #fff;
+    transform: rotate(-45deg);
+}
+
+
+/* =====================================================
+   GENERATED COVER
+   For books that have no thumbnail: a typeset cover.
+   Colour is picked from the last digit of the book id.
+===================================================== */
+
+.gen-cover {
+    --c1: #0b2a6f;
+    --c2: #1e4fd8;
+    --fg: #f7f2e8;
+    --accent: #fbbf24;
+
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14% 12% 10% 18%;
+    color: var(--fg);
+    background:
+        radial-gradient(120% 80% at 100% 0%, rgba(255, 255, 255, .12), transparent 60%),
+        linear-gradient(160deg, var(--c2), var(--c1));
+}
+
+.gen-cover::before {
+    /* thin frame */
+    content: "";
+    position: absolute;
+    inset: 6% 6% 6% 10%;
+    border: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+    pointer-events: none;
+}
+
+.gen-cover__rule {
+    width: 34px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 14px;
+}
+
+.gen-cover__title {
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.6vw, 22px);
+    font-weight: 700;
+    line-height: 1.1;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.gen-cover__author {
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .8;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gen-cover__mark {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: .2em;
+    opacity: .7;
+}
+
+.gen-cover--lg .gen-cover__title {
+    font-size: clamp(26px, 3vw, 38px);
+}
+
+.gen-cover--lg .gen-cover__author {
+    font-size: 13px;
+}
+
+.gen-cover--lg .gen-cover__mark {
+    font-size: 11px;
+}
+
+.cover-0 { --c1: #0b2a6f; --c2: #1e4fd8; --accent: #fbbf24; }
+.cover-1 { --c1: #b91c1c; --c2: #dc2626; --accent: #fde68a; }
+.cover-2 { --c1: #047857; --c2: #059669; --accent: #fde047; }
+.cover-3 { --c1: #fcd34d; --c2: #fde68a; --fg: #0b2a6f; --accent: #e8312a; }
+.cover-4 { --c1: #5b21b6; --c2: #7c3aed; --accent: #f9a8d4; }
+.cover-5 { --c1: #d97706; --c2: #f59e0b; --fg: #fffaf0; --accent: #0b2a6f; }
+.cover-6 { --c1: #0e7490; --c2: #0891b2; --accent: #fdba74; }
+.cover-7 { --c1: #be185d; --c2: #db2777; --accent: #e8312a; }
+.cover-8 { --c1: #f97316; --c2: #fb923c; --fg: #fff7ed; --accent: #b91c1c; }
+.cover-9 { --c1: #1e40af; --c2: #2563eb; --accent: #f7f2e8; }
+
+.gen-cover[hidden] {
+    display: none;
+}

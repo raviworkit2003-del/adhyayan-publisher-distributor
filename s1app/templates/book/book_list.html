@@ -1,81 +1,104 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}
-Books
+{% block title %}{% if active_category %}{{ active_category.name }} · {% endif %}Books · Adhyayan{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/pages/books.css' %}?v=20261215">
 {% endblock %}
 
 {% block content %}
 
-<div class="container py-5">
-
-    <h2 class="text-center mb-5">
-        Our Books
-    </h2>
-
-    <div class="row">
-
-        {% for book in page_obj %}
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-
-            <div class="card h-100 shadow-sm">
-
-                <img src="{{ book.thumbnail }}"
-                     class="card-img-top"
-                     alt="{{ book.title }}">
-
-                <div class="card-body">
-
-                    <h5>{{ book.title }}</h5>
-
-                    <p>
-
-                        {% for author in book.author.all %}
-                            {{ author.name }}<br>
-                        {% endfor %}
-
-                    </p>
-
-                    <h6>₹{{ book.price }}</h6>
-
-                    <a href="{% url 'book_detail' book.id %}"
-                       class="btn btn-primary w-100">
-                        View Details
-                    </a>
-
-                </div>
-
-            </div>
-
+<header class="page-hero" data-letter="B">
+    <div class="container">
+        <div class="breadcrumb-lite">
+            <a href="{% url 'home' %}">Home</a> / {% if active_category %}<a href="{% url 'books' %}">Books</a> / {{ active_category.name }}{% else %}Books{% endif %}
         </div>
 
-        {% endfor %}
+        {% if active_category %}
+            <h1>{{ active_category.name }}</h1>
+        {% elif query %}
+            <h1>Results for <em>“{{ query }}”</em></h1>
+        {% else %}
+            <h1>The <em>catalogue</em></h1>
+        {% endif %}
+
+        <p class="section-lead mb-0">
+            {{ page_obj.paginator.count }} book{{ page_obj.paginator.count|pluralize }}
+            {% if active_category or query %}found{% else %}across every subject we publish{% endif %}.
+        </p>
+    </div>
+</header>
+
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+    <div class="container">
+        <form class="filter-search" action="{% url 'books' %}" method="get" role="search">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" value="{{ query }}" placeholder="Search title, author, ISBN…" aria-label="Search books">
+            {% if active_category %}<input type="hidden" name="category" value="{{ active_category.slug }}">{% endif %}
+        </form>
+
+        <div class="chips">
+            <a href="{% url 'books' %}{% if query %}?q={{ query|urlencode }}{% endif %}" class="chip {% if not active_category %}is-active{% endif %}">All</a>
+            {% for cat in top_categories %}
+                <a href="?category={{ cat.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}"
+                   class="chip {% if active_category and active_category.slug == cat.slug %}is-active{% endif %}">
+                    {{ cat.name }} <span>{{ cat.book_count }}</span>
+                </a>
+            {% endfor %}
+            <a href="{% url 'category' %}" class="chip chip--more">More <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+
+<section class="section pt-5">
+    <div class="container">
+
+        <div class="row g-4 gy-5">
+            {% for book in page_obj %}
+            <div class="col-6 col-md-4 col-lg-3">
+                {% include 'includes/book_card.html' %}
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="bi bi-book"></i>
+                    <h3>No books found</h3>
+                    <p>Try a different search, or browse all categories.</p>
+                    <a href="{% url 'books' %}" class="btn-ink">See all books</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pager" aria-label="Pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if active_category %}&category={{ active_category.slug }}{% endif %}" class="pager__btn">
+                    <i class="bi bi-arrow-left"></i> Previous
+                </a>
+            {% else %}
+                <span class="pager__btn is-disabled"><i class="bi bi-arrow-left"></i> Previous</span>
+            {% endif %}
+
+            <span class="pager__info">
+                Page <strong>{{ page_obj.number }}</strong> of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if active_category %}&category={{ active_category.slug }}{% endif %}" class="pager__btn">
+                    Next <i class="bi bi-arrow-right"></i>
+                </a>
+            {% else %}
+                <span class="pager__btn is-disabled">Next <i class="bi bi-arrow-right"></i></span>
+            {% endif %}
+        </nav>
+        {% endif %}
 
     </div>
-
-</div>
-
-<div class="d-flex justify-content-center mt-5">
-
-    {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}"
-           class="btn btn-outline-primary me-2">
-            ← Previous
-        </a>
-    {% endif %}
-
-    <span class="btn btn-light disabled">
-        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-    </span>
-
-    {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}"
-           class="btn btn-outline-primary ms-2">
-            Next →
-        </a>
-    {% endif %}
-
-</div>
+</section>
 
 {% endblock %}
-

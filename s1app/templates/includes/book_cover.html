@@ -1,0 +1,13 @@
+{# Real thumbnail if present, otherwise a typeset cover. Set `cover_size="lg"` for the detail page. #}
+{% if book.thumbnail %}
+    <img src="{{ book.thumbnail }}" alt="Cover of {{ book.title }}" loading="lazy"
+         onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+    <div class="gen-cover cover-{{ book.id|stringformat:'d'|slice:'-1:' }}{% if cover_size == 'lg' %} gen-cover--lg{% endif %}" hidden>
+{% else %}
+    <div class="gen-cover cover-{{ book.id|stringformat:'d'|slice:'-1:' }}{% if cover_size == 'lg' %} gen-cover--lg{% endif %}">
+{% endif %}
+        <span class="gen-cover__rule"></span>
+        <span class="gen-cover__title">{{ book.title }}</span>
+        <span class="gen-cover__author">{% for author in book.author.all %}{{ author.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
+        <span class="gen-cover__mark">ADHYAYAN</span>
+    </div>

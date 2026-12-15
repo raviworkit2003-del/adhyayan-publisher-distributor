@@ -1,0 +1,63 @@
+{% load static %}
+<footer class="site-footer">
+
+    <div class="site-footer__spines" aria-hidden="true"></div>
+
+    <div class="container site-footer__inner">
+        <div class="row gy-5">
+
+            <div class="col-lg-5">
+                <p class="site-footer__quote">
+                    Every great mind begins<br>with a <span>good book.</span>
+                </p>
+                <p class="mb-0" style="max-width: 400px;">
+                    Adhyayan Publishers &amp; Distributors publishes and distributes
+                    academic, educational and professional books for students,
+                    teachers and institutions across India.
+                </p>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6>Explore</h6>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'books' %}">All Books</a></li>
+                    <li><a href="{% url 'category' %}">Categories</a></li>
+                    <li><a href="{% url 'publish_with_us' %}">Publish With Us</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6>Account</h6>
+                <ul>
+                    {% if user.is_authenticated %}
+                        <li><span>Signed in as {{ user.username }}</span></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register' %}">Create Account</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="col-lg-3">
+                <h6>Get in touch</h6>
+                <div class="contact-line">
+                    <i class="bi bi-whatsapp"></i>
+                    <a href="https://wa.me/7217824443" target="_blank" rel="noopener">+91 72178 24443</a>
+                </div>
+                <div class="contact-line">
+                    <i class="bi bi-journal-bookmark"></i>
+                    <span>Authors: send us your manuscript details on WhatsApp</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="site-footer__bottom">
+            <span>&copy; {% now "Y" %} Adhyayan Publishers &amp; Distributors. All rights reserved.</span>
+            <span>Made for readers, by readers.</span>
+        </div>
+    </div>
+
+    <div class="site-footer__wordmark" aria-hidden="true">Adhyayan</div>
+</footer>

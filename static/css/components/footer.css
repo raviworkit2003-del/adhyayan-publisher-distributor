@@ -1,0 +1,108 @@
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer {
+    position: relative;
+    background: var(--ink);
+    color: #dbe3f5;
+    padding: 0 0 28px;
+    overflow: hidden;
+}
+
+/* a row of book spines along the top edge */
+.site-footer__spines {
+    height: 14px;
+    background: repeating-linear-gradient(90deg,
+        var(--vermilion) 0 38px,
+        var(--brass) 38px 62px,
+        #059669 62px 104px,
+        #f7f2e8 104px 118px,
+        #7c3aed 118px 150px,
+        #1e4fd8 150px 190px);
+    opacity: .9;
+}
+
+.site-footer__inner {
+    padding-top: 72px;
+}
+
+.site-footer__quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.15;
+    color: #fff;
+    max-width: 460px;
+    margin: 0 0 18px;
+}
+
+.site-footer__quote span {
+    color: #ffc53d;
+}
+
+.site-footer h6 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 18px;
+}
+
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer li {
+    margin-bottom: 10px;
+}
+
+.site-footer a {
+    color: #dbe3f5;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.site-footer a:hover {
+    color: #fff;
+}
+
+.site-footer .contact-line {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.site-footer .contact-line i {
+    color: #ffc53d;
+}
+
+.site-footer__bottom {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: #b4c0dc;
+}
+
+.site-footer__wordmark {
+    position: absolute;
+    right: -10px;
+    bottom: -40px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(90px, 16vw, 220px);
+    line-height: 1;
+    color: rgba(255, 255, 255, .035);
+    pointer-events: none;
+    user-select: none;
+}

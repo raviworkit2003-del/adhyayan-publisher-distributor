@@ -1,11 +1,305 @@
-@import url(variables.css);
-/* Components */
-@import url("components/navbar.css");
-@import url("components/footer.css");
-@import url("components/card.css");
-@import url("components/button.css");
-/*page*/
-@import url("pages/home.css");
-@import url("pages/books.css");
+@import url("variables.css?v=20261215");
 
-/*javaScript*/
+/* Components */
+@import url("components/button.css?v=20261215");
+@import url("components/navbar.css?v=20261215");
+@import url("components/card.css?v=20261215");
+@import url("components/footer.css?v=20261215");
+
+/* Page styles are loaded per page through {% block css %} */
+
+
+/* =====================================================
+   BASE
+===================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--paper);
+    background-image: var(--grain);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+main {
+    min-height: 60vh;
+}
+
+h1, h2, h3, h4,
+.display-serif {
+    font-family: var(--font-display);
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+a {
+    color: var(--ink-2);
+}
+
+a:hover {
+    color: var(--vermilion);
+}
+
+::selection {
+    background: var(--vermilion);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   SHARED SECTION LANGUAGE
+   A small "No. 01" marker + serif title, like a book's
+   chapter opener.
+===================================================== */
+
+.section {
+    padding: 96px 0;
+    position: relative;
+}
+
+.section--tint {
+    background-color: var(--paper-2);
+    background-image: var(--grain);
+}
+
+.section--ink {
+    background: var(--ink);
+    color: #e8ecf5;
+}
+
+.section--ink h2,
+.section--ink h3 {
+    color: #fff;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--vermilion);
+    margin-bottom: 14px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+}
+
+.eyebrow--center::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.05;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 16px;
+}
+
+.section-title em {
+    font-style: italic;
+    color: var(--vermilion);
+}
+
+.section-lead {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 620px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.link-arrow {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 4px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.link-arrow i {
+    display: inline-block;
+    transition: transform var(--transition);
+}
+
+.link-arrow:hover {
+    color: var(--vermilion);
+    border-color: var(--vermilion);
+}
+
+.link-arrow:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =====================================================
+   PAGE HEADER (inner pages)
+===================================================== */
+
+.page-hero {
+    position: relative;
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--rule);
+    overflow: hidden;
+}
+
+.page-hero::after {
+    /* big faint letter, like a drop cap */
+    content: attr(data-letter);
+    position: absolute;
+    right: 4%;
+    top: -60px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 340px;
+    line-height: 1;
+    color: var(--ink);
+    opacity: .05;
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    margin: 0 0 16px;
+}
+
+.page-hero h1 em {
+    color: var(--vermilion);
+}
+
+.breadcrumb-lite {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.breadcrumb-lite a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.breadcrumb-lite a:hover {
+    color: var(--vermilion);
+}
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0s);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =====================================================
+   WHATSAPP FLOAT
+===================================================== */
+
+.whatsapp-float {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -6px rgba(37, 211, 102, .6);
+    z-index: 1030;
+    transition: transform var(--transition);
+}
+
+.whatsapp-float::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #25d366;
+    animation: wa-pulse 2.4s ease-out infinite;
+}
+
+.whatsapp-float:hover {
+    color: #fff;
+    transform: scale(1.08) rotate(-6deg);
+}
+
+@keyframes wa-pulse {
+    from { transform: scale(1); opacity: .8; }
+    to   { transform: scale(1.6); opacity: 0; }
+}
+
+
+/* Cormorant uses old-style figures by default; prices and stats read better lining */
+.lining,
+.book-card__price,
+.detail__price,
+.hero__badge strong,
+.stats__item strong,
+.stats__item > span,
+.steps__num {
+    font-variant-numeric: lining-nums;
+}

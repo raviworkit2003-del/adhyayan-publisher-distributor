@@ -1,236 +1,88 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}
-Categories
-{% endblock %}
+{% block title %}Categories · Adhyayan{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/pages/category.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/category.css' %}?v=20261215">
 {% endblock %}
 
 {% block content %}
 
-<!-- your category page HTML here -->
+{% regroup categories by name|first|upper as letter_groups %}
+
+<header class="page-hero" data-letter="C">
+    <div class="container">
+        <div class="breadcrumb-lite"><a href="{% url 'home' %}">Home</a> / Categories</div>
+        <h1>Browse by <em>subject</em></h1>
+        <p class="section-lead mb-0">
+            {{ category_total }} subjects, from literature to library science.
+            Pick a drawer and start exploring.
+        </p>
+    </div>
+</header>
 
 
-<!-- =========================
-     CATEGORY SECTION
-========================= -->
+<!-- POPULAR -->
+<section class="section pb-0">
+    <div class="container">
+        <span class="eyebrow">Most-read shelves</span>
+        <div class="popular-grid">
+            {% for cat in popular_categories %}
+            <a href="{% url 'books' %}?category={{ cat.slug }}" class="popular-card pc-{{ forloop.counter0 }} reveal" style="--d:{% widthratio forloop.counter0 1 7 %}0ms">
+                <span class="popular-card__letter">{{ cat.name|first|upper }}</span>
+                <span class="popular-card__count">{{ cat.book_count }} books</span>
+                <h3 class="popular-card__name">{{ cat.name }}</h3>
+                <span class="popular-card__go">Explore <i class="bi bi-arrow-right"></i></span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 
-<section class="category-section py-5">
 
+<!-- A–Z CARD CATALOGUE -->
+<section class="section">
     <div class="container">
 
-        <div class="category-header">
-            <h1>Browse Categories</h1>
-            <p>
-                Explore our collection of books across different
-                subjects and competitive examinations.
-            </p>
+        <div class="section-head mb-4">
+            <div>
+                <span class="eyebrow">The card catalogue</span>
+                <h2 class="section-title mb-0">Every subject, <em>A to Z</em></h2>
+            </div>
         </div>
-    </div>
 
-        <!-- Categories -->
-        <div class="row g-4">
+        <nav class="az-bar" aria-label="Jump to letter">
+            {% for group in letter_groups %}
+                <a href="#letter-{{ group.grouper }}">{{ group.grouper }}</a>
+            {% endfor %}
+        </nav>
 
-
-            <!-- LAW -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-bank"></i>
-                    </div>
-
-                    <h4>LAW</h4>
-
-                    <p>
-                        Law books, legal studies and examination resources.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
+        <div class="drawers">
+            {% for group in letter_groups %}
+            <div class="drawer reveal" id="letter-{{ group.grouper }}">
+                <div class="drawer__label">
+                    <span class="drawer__letter">{{ group.grouper }}</span>
+                    <span class="drawer__handle" aria-hidden="true"></span>
+                </div>
+                <ul class="drawer__list">
+                    {% for cat in group.list %}
+                    <li>
+                        <a href="{% url 'books' %}?category={{ cat.slug }}">
+                            <span class="drawer__name">{{ cat.name }}</span>
+                            <span class="drawer__dots" aria-hidden="true"></span>
+                            <span class="drawer__count">{{ cat.book_count }}</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
             </div>
-
-
-            <!-- GOVERNMENT JOB PREPARATION -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-person-badge"></i>
-                    </div>
-
-                    <h4>Government Job Preparation</h4>
-
-                    <p>
-                        Books and study material for competitive government exams.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- ENGLISH -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-translate"></i>
-                    </div>
-
-                    <h4>English Litrature</h4>
-
-                    <p>
-                        English language, grammar and learning resources.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- ACADEMIC -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-book"></i>
-                    </div>
-
-                    <h4>Academic</h4>
-
-                    <p>
-                        Academic books and study resources for students.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- COMPETITIVE EXAMS -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-clipboard-check"></i>
-                    </div>
-
-                    <h4>Competitive Exams</h4>
-
-                    <p>
-                        Preparation material for competitive examinations.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- SCHOOL -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-mortarboard"></i>
-                    </div>
-
-                    <h4>School Books</h4>
-
-                    <p>
-                        Learning resources and books for school students.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- PROFESSIONAL -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-briefcase"></i>
-                    </div>
-
-                    <h4>Professional</h4>
-
-                    <p>
-                        Books for professional skills and career development.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <!-- GENERAL KNOWLEDGE -->
-            <div class="col-lg-3 col-md-6">
-
-                <a href="#" class="category-card">
-
-                    <div class="category-icon">
-                        <i class="bi bi-lightbulb"></i>
-                    </div>
-
-                    <h4>General Knowledge</h4>
-
-                    <p>
-                        General knowledge, current affairs and reference books.
-                    </p>
-
-                    <span class="category-link">
-                        Explore Books →
-                    </span>
-
-                </a>
-
-            </div>
-
-
+            {% empty %}
+            <p class="text-muted">No categories yet.</p>
+            {% endfor %}
         </div>
 
     </div>
-
 </section>
 
 {% endblock %}

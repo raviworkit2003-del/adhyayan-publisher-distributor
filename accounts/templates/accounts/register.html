@@ -1,107 +1,76 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Register | Adhyayan Publisher & Distributor{% endblock %}
+{% block title %}Register · Adhyayan Publishers &amp; Distributors{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}?v=20261215">
 {% endblock %}
 
 {% block content %}
-
 <section class="auth-section">
-
     <div class="container">
+        <div class="auth-shell">
 
-        <div class="auth-wrapper">
+            {% include 'accounts/_auth_aside.html' with quote="“A room without books is like a body without a soul.”" cite="— Marcus Tullius Cicero" %}
 
             <div class="auth-card">
-
-                <!-- Logo -->
-                <img src="{% static 'images/logo.jpeg' %}" alt="Adhyayan">
-
-                <!-- Header -->
                 <div class="auth-header">
-                    <h1>Create Account</h1>
-                    <p>Create your Adhyayan account</p>
+                    <span class="eyebrow">Join us</span>
+                    <h1>Get your <em>library card.</em></h1>
+                    <p>Create your Adhyayan account in under a minute.</p>
                 </div>
 
-                <!-- Error -->
                 {% if error %}
-                    <div class="auth-error">
-                        {{ error }}
-                    </div>
+                    <div class="auth-error"><i class="bi bi-exclamation-circle"></i> {{ error }}</div>
                 {% endif %}
 
-                <!-- Register Form -->
                 <form method="POST" class="auth-form">
-
                     {% csrf_token %}
 
                     <div class="auth-form-group">
                         <label for="username">Username</label>
-                        <input
-                            type="text"
-                            id="username"
-                            name="username"
-                            placeholder="Enter username"
-                            required
-                        >
+                        <div class="auth-input">
+                            <i class="bi bi-person"></i>
+                            <input type="text" id="username" name="username" placeholder="Choose a username" autocomplete="username" required>
+                        </div>
                     </div>
 
                     <div class="auth-form-group">
                         <label for="email">Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter email"
-                            required
-                        >
+                        <div class="auth-input">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
                     </div>
 
-                    <div class="auth-form-group">
-                        <label for="password">Password</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Create password"
-                            required
-                        >
+                    <div class="auth-grid">
+                        <div class="auth-form-group">
+                            <label for="password">Password</label>
+                            <div class="auth-input">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="password" name="password" placeholder="Create password" autocomplete="new-password" required>
+                            </div>
+                        </div>
+
+                        <div class="auth-form-group">
+                            <label for="password2">Confirm</label>
+                            <div class="auth-input">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="password2" name="password2" placeholder="Repeat password" autocomplete="new-password" required>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="auth-form-group">
-                        <label for="password2">Confirm Password</label>
-                        <input
-                            type="password"
-                            id="password2"
-                            name="password2"
-                            placeholder="Confirm password"
-                            required
-                        >
-                    </div>
-
-                    <button type="submit" class="auth-btn">
-                        Create Account
-                    </button>
-
+                    <button type="submit" class="btn-ink btn-block">Create account <i class="bi bi-arrow-right"></i></button>
                 </form>
 
-                <!-- Footer -->
                 <div class="auth-footer">
-                    <p>
-                        Already have an account?
-                        <a href="{% url 'login' %}">Login</a>
-                    </p>
+                    <p>Already a member? <a href="{% url 'login' %}">Log in</a></p>
                 </div>
-
             </div>
 
         </div>
-
     </div>
-
 </section>
-
 {% endblock %}

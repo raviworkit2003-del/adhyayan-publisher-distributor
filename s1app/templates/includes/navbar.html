@@ -1,103 +1,77 @@
 {% load static %}
+{% with url_name=request.resolver_match.url_name %}
 
-<nav class="navbar navbar-expand-lg custom-navbar shadow-sm sticky-top">
+<!-- TOP STRIP -->
+<div class="top-strip">
+    <div class="container">
+        <span><span class="dot"></span>Academic, educational &amp; professional books, shipped across India</span>
+        <span class="hide-sm">
+            <i class="bi bi-whatsapp me-1"></i>
+            <a href="https://wa.me/7217824443" target="_blank" rel="noopener">+91 72178 24443</a>
+        </span>
+    </div>
+</div>
 
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top" id="siteNav">
     <div class="container">
 
         <!-- LOGO -->
-        <a href="{% url 'home' %}" class="logo">
-            <img
-                src="{% static 'images/logo.jpeg' %}"
-                alt="Adhyayan Publisher Distributor"
-                  style="width:160px !important; height:auto !important; display:block !important;">
+        <a href="{% url 'home' %}" class="logo me-lg-4">
+            <img src="{% static 'images/logo.jpeg' %}" alt="Adhyayan Publishers &amp; Distributors">
         </a>
 
-
         <!-- MOBILE TOGGLE -->
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbar"
-            aria-controls="navbar"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
-
-            <span class="navbar-toggler-icon"></span>
-
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbar"
+                aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-4"></i>
         </button>
-
 
         <!-- NAVIGATION -->
         <div class="collapse navbar-collapse" id="navbar">
 
-            <ul class="navbar-nav mx-auto">
-
+            <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'home' %}">
-                        Home
-                    </a>
+                    <a class="nav-link {% if url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'books' %}">
-                        Books
-                    </a>
+                    <a class="nav-link {% if url_name == 'books' or url_name == 'book_detail' %}active{% endif %}" href="{% url 'books' %}">Books</a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        Authors
-                    </a>
+                    <a class="nav-link {% if url_name == 'category' %}active{% endif %}" href="{% url 'category' %}">Categories</a>
                 </li>
-
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'category' %}">
-                        Categories
-                    </a>
+                    <a class="nav-link {% if url_name == 'publish_with_us' %}active{% endif %}" href="{% url 'publish_with_us' %}">Publish With Us</a>
                 </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        Publishers
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'publish_with_us' %}">
-                        Publish With Us
-                    </a>
-                </li>
-
             </ul>
 
-
             <!-- SEARCH -->
-            <form class="d-flex me-3">
-
-                <input
-                    class="form-control search-box"
-                    type="search"
-                    placeholder="Search Books...">
-
+            <form class="nav-search me-lg-3" action="{% url 'books' %}" method="get" role="search">
+                <i class="bi bi-search"></i>
+                <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search title, author, ISBN…" aria-label="Search books">
             </form>
 
-
-            <!-- BUTTONS -->
-            <div class="d-flex gap-2">
-
-                <a href="{% url 'login' %}" class="btn btn-login">
-                    Login
-                </a>
-
-                <a href="{%url 'register' %}" class="btn btn-register">
-                    Register
-                </a>
-
+            <!-- ACCOUNT -->
+            <div class="nav-actions d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <span class="user-chip">
+                        <span class="avatar">{{ user.username|first }}</span>
+                        {{ user.username }}
+                    </span>
+                    <form method="post" action="{% url 'logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-logout" title="Log out">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn-login">Login</a>
+                    <a href="{% url 'register' %}" class="btn-register">Register</a>
+                {% endif %}
             </div>
 
         </div>
-
     </div>
-
 </nav>
+
+{% endwith %}
